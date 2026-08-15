@@ -1,4 +1,4 @@
-# SettingsManager (Godot C# addon)
+# SettingsKit (Godot C# addon)
 
 A drop-in user-settings autoload for Godot 4 / C#. Applies settings to the running
 engine, persists them to `user://settings.cfg`, and emits signals for the ones
@@ -20,18 +20,14 @@ Covers the settings nearly every 3D project needs:
 | File | Role |
 |------|------|
 | `SettingsManager.cs` | Autoload singleton with the full Get*/Set* API + signals. |
-| `SettingsManager.tscn` | Autoload scene (single Node + script). |
 | `Log.cs` | Internal `GD.Print` logging shim. |
-
-> The scene references the script at `res://addons/SettingsManager/...`; install
-> the folder at exactly that path.
 
 ## Setup
 
-1. Copy/clone this folder to `res://addons/SettingsManager/`.
+1. Copy/clone this folder to `res://addons/SettingsKit/`.
 2. Register the autoload (Project Settings → Autoload):
    ```
-   SettingsManager = "res://addons/SettingsManager/SettingsManager.tscn"
+   SettingsManager = "*res://addons/SettingsKit/SettingsManager.cs"
    ```
 
 On first run it writes defaults to `user://settings.cfg` and creates the
@@ -77,9 +73,15 @@ from a level's `_Ready` so user settings take effect in that scene.
   toggles (crosshair selection, slow-mo, etc.) were intentionally left out. Add
   your own with the same `SaveSetting` + signal pattern.
 
+## Porting caveats
+
+Creates Music/SFX/Ambience audio buses at startup if absent. Writes
+`user://settings.cfg`. Video settings are applied to the running engine on
+load, so a host project should not also apply its own on the same frame.
+
 ## Shipping as a submodule
 
 ```bash
-git rm -r addons/SettingsManager        # if it was committed inline first
-git submodule add git@github.com:Yalton/SettingsManager.git addons/SettingsManager
+git rm -r addons/SettingsKit        # if it was committed inline first
+git submodule add git@github.com:Yalton/SettingsManager.git addons/SettingsKit
 ```
