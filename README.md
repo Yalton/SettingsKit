@@ -22,6 +22,24 @@ Covers the settings nearly every 3D project needs:
 | `SettingsManager.cs` | Autoload singleton with the full Get*/Set* API + signals. |
 | `Log.cs` | Internal `GD.Print` logging shim. |
 
+## Install
+
+The repository is private, so whoever installs it needs access to
+`repo.billbert.co`.
+
+As a submodule, if you want `git pull` to bring updates:
+
+```bash
+git submodule add git@repo.billbert.co:yalt/SettingsKit.git addons/SettingsKit
+```
+
+Or copy the folder into `res://addons/SettingsKit/`. There is no build step and no
+dependencies, so a plain copy works exactly as well and is easier to edit in
+place — which the porting caveats below assume you may want to.
+
+If you already committed the folder inline, `git rm -r --cached addons/SettingsKit`
+first; `git submodule add` refuses a path that is already in the index.
+
 ## Setup
 
 1. Copy/clone this folder to `res://addons/SettingsKit/`.
@@ -79,9 +97,3 @@ Creates Music/SFX/Ambience audio buses at startup if absent. Writes
 `user://settings.cfg`. Video settings are applied to the running engine on
 load, so a host project should not also apply its own on the same frame.
 
-## Shipping as a submodule
-
-```bash
-git rm -r addons/SettingsKit        # if it was committed inline first
-git submodule add git@github.com:Yalton/SettingsManager.git addons/SettingsKit
-```
