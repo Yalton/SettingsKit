@@ -24,29 +24,33 @@ Covers the settings nearly every 3D project needs:
 
 ## Install
 
-The repository is private, so whoever installs it needs access to
-`repo.billbert.co`.
-
-As a submodule, if you want `git pull` to bring updates:
-
 ```bash
-git submodule add git@repo.billbert.co:yalt/SettingsKit.git addons/SettingsKit
+git submodule add -b stitchability git@repo.billbert.co:yalt/SettingsKit.git addons/SettingsKit
 ```
 
-Or copy the folder into `res://addons/SettingsKit/`. There is no build step and no
-dependencies, so a plain copy works exactly as well and is easier to edit in
-place — which the porting caveats below assume you may want to.
+## Wiring
 
-If you already committed the folder inline, `git rm -r --cached addons/SettingsKit`
-first; `git submodule add` refuses a path that is already in the index.
+Register the autoload in `project.godot`:
 
-## Setup
+```ini
+[autoload]
+SettingsManager="*res://addons/SettingsKit/SettingsManager.cs"
+```
 
-1. Copy/clone this folder to `res://addons/SettingsKit/`.
-2. Register the autoload (Project Settings → Autoload):
-   ```
-   SettingsManager = "*res://addons/SettingsKit/SettingsManager.cs"
-   ```
+Then use it:
+
+```csharp
+using SettingsKit;
+
+public override void _Ready()
+{
+    var s = SettingsManager.Instance;   // autoload prints "[SettingsKit] live"
+    s.SetMasterVolume(80f);             // 0-100
+    s.SaveCurrentSettings();
+}
+```
+
+Running the game prints `[SettingsKit] live` once.
 
 On first run it writes defaults to `user://settings.cfg` and creates the
 Music/SFX/Ambience audio buses (routed to Master). Bus indices are resolved by
@@ -85,11 +89,10 @@ from a level's `_Ready` so user settings take effect in that scene.
 
 ## Customizing
 
-- `GetAvailableLanguages()` returns a hardcoded locale list — edit it to match the
-  translations your project ships.
+- `GetAvailableLanguages()` returns a fixed locale list.
 - This is the **generic** slice of a larger game settings manager; game-specific
-  toggles (crosshair selection, slow-mo, etc.) were intentionally left out. Add
-  your own with the same `SaveSetting` + signal pattern.
+  toggles (crosshair selection, slow-mo, etc.) are intentionally not included.
+  Keep those in your own game code.
 
 ## Porting caveats
 

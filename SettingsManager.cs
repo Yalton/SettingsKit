@@ -17,6 +17,7 @@ namespace SettingsKit;
 /// </summary>
 public partial class SettingsManager : Node
 {
+	private static bool _liveMarkerPrinted;
 	private const string MODULE_NAME = "SettingsManager";
 
 	// Audio bus indices, resolved by name at startup (see EnsureAudioBuses).
@@ -112,6 +113,11 @@ public partial class SettingsManager : Node
 
 	public override void _Ready()
 	{
+		if (!_liveMarkerPrinted)
+		{
+			_liveMarkerPrinted = true;
+			GD.Print("[SettingsKit] live");
+		}
 		_instance = this;
 		Log.RegisterModule(MODULE_NAME, false);
 
