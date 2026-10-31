@@ -40,13 +40,17 @@ SettingsManager="*res://addons/SettingsKit/SettingsManager.cs"
 Then use it:
 
 ```csharp
+using Godot;
 using SettingsKit;
 
-public override void _Ready()
+public partial class Main : Node
 {
-    var s = SettingsManager.Instance;   // autoload prints "[SettingsKit] live"
-    s.SetMasterVolume(80f);             // 0-100
-    s.SaveCurrentSettings();
+    public override void _Ready()
+    {
+        var s = SettingsManager.Instance;   // autoload prints "[SettingsKit] live"
+        s.SetMasterVolume(80f);             // 0-100
+        s.SaveCurrentSettings();
+    }
 }
 ```
 
