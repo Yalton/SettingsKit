@@ -25,7 +25,7 @@ Covers the settings nearly every 3D project needs:
 ## Install
 
 ```bash
-git submodule add -b stitchability git@repo.billbert.co:yalt/SettingsKit.git addons/SettingsKit
+git submodule add git@repo.billbert.co:artifactory/SettingsKit.git addons/SettingsKit
 ```
 
 ## Wiring

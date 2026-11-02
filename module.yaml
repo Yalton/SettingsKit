@@ -8,7 +8,7 @@ replaces:
   - "creating Music/SFX/Ambience audio buses"
   - "graphics quality presets"
   - "mouse sensitivity and FOV settings"
-install: "git submodule add -b stitchability git@repo.billbert.co:yalt/SettingsKit.git addons/SettingsKit"
+install: "git submodule add git@repo.billbert.co:artifactory/SettingsKit.git addons/SettingsKit"
 setup:
   - "project.godot [autoload]: SettingsManager=\"*res://addons/SettingsKit/SettingsManager.cs\""
 entry:
